@@ -227,7 +227,8 @@
   }
 
   one.addEventListener("click", function () {
-    if (current !== END) return;
+    // Ignore taps once the dedication is on its way (the count resets when the page changes)
+    if (current !== END || taps.length >= EGG_TAPS) return;
     var now = Date.now();
     taps = taps.filter(function (t) { return now - t < EGG_WINDOW; });
     taps.push(now);
@@ -235,7 +236,9 @@
     one.style.setProperty("--glow", String(taps.length));
     clearTimeout(eggTimer);
     if (taps.length >= EGG_TAPS) {
-      setTimeout(function () { show(DEDICATION); }, 700);
+      // later() timers are cancelled on every page change, so leaving the End page
+      // (Read again, Back, arrow keys) in the next 700 ms cancels the jump
+      later(function () { show(DEDICATION); }, 700);
       return;
     }
     eggTimer = setTimeout(resetEgg, EGG_WINDOW);
