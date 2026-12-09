@@ -261,6 +261,18 @@ body {
 
 .one {
   --glow: 0;
+  /* A real button, so keyboards and screen readers can reach the dedication too, styled as plain text */
+  appearance: none;
+  -webkit-appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  -webkit-tap-highlight-color: transparent;
   cursor: default;
   touch-action: manipulation;
   text-shadow:
@@ -271,6 +283,8 @@ body {
 .end.is-asleep .one.on { opacity: calc(.22 + var(--glow) * .16); transition: opacity 12s ease, text-shadow .9s ease; }
 .end.is-asleep .one.on.is-tapped { transition: opacity .9s ease, text-shadow .9s ease; }
 .one.is-tapped { color: #FFF1D6; }
+.one:focus { outline: none; }
+.one:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; border-radius: 12px; }
 
 /* ---------- Dedication ---------- */
 

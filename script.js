@@ -83,8 +83,12 @@
 
   function setAddress(i) {
     if (i === DEDICATION) return; // the dedication keeps no address of its own
+    // Each page turn gets its own history entry, so the browser's Back button turns back a page.
+    // When the address already matches (first load, or arriving here through Back/Forward), add nothing.
+    var url = location.pathname + location.search + hashFor(i);
+    if (url === location.pathname + location.search + location.hash) return;
     try {
-      history.replaceState(null, "", location.pathname + location.search + hashFor(i));
+      history.pushState(null, "", url);
     } catch (e) {}
   }
 
@@ -246,16 +250,19 @@
 
   /* ---------- Start ---------- */
 
-  window.addEventListener("hashchange", function () {
+  function followAddress() {
     var i = indexFromHash();
     if (i !== current) show(i);
-  });
+  }
+  window.addEventListener("hashchange", followAddress);
+  window.addEventListener("popstate", followAddress); // browser Back/Forward between page turns
 
   pages.forEach(function (p) { p.classList.remove("is-current"); });
   show(indexFromHash());
 
   /* Offline reading after the first visit */
-  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+  var localHost = ["localhost", "127.0.0.1", "[::1]"].indexOf(location.hostname) !== -1;
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || localHost)) {
     window.addEventListener("load", function () {
       navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).catch(function () {});
       // If a newer version of the book arrives just as it opens, show it straight away
