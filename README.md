@@ -80,10 +80,10 @@ Then open <http://localhost:8000>. Press <kbd>Ctrl</kbd>+<kbd>C</kbd> to stop th
 
 ## Publishing changes
 
-The site is hosted on Cloudflare Pages at [onelittlelamb.pages.dev](https://onelittlelamb.pages.dev/), deployed from the root of `main` with no build command. Response headers are set in [`_headers`](_headers). The old GitHub Pages address forwards there.
+The site is hosted on Cloudflare Pages at [onelittlelamb.pages.dev](https://onelittlelamb.pages.dev/), deployed from the root of `main` with no build command. Response headers are set in [`_headers`](_headers).
 
 1. Commit and push to `main`. Cloudflare republishes within a minute or two.
-2. Bump the cache name in [`sw.js`](sw.js) (`one-little-lamb-v11` → `v12`, and so on). Phones that saved the book then switch to the new version the next time they open it online.
+2. Bump the cache name in [`sw.js`](sw.js) (`one-little-lamb-v12` → `v13`, and so on). Phones that saved the book then switch to the new version the next time they open it online.
 
 Link previews are cached by WhatsApp and other apps. To see an updated preview straight away, share the link with a query string, e.g. `onelittlelamb.pages.dev/?v=2`.
 
