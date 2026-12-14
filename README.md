@@ -9,9 +9,9 @@
 A ten-screen bedtime picture book for the web. Tap through the lullaby page by page,<br>
 counting from one to ten as the sky fades from dusk to night.
 
-[**Read the book →**](https://vincelepcha.github.io/one-little-lamb/)
+[**Read the book →**](https://onelittlelamb.pages.dev/)
 
-[![Live on GitHub Pages](https://img.shields.io/badge/live-GitHub%20Pages-3E4A80?style=flat-square)](https://vincelepcha.github.io/one-little-lamb/)
+[![Live on Cloudflare Pages](https://img.shields.io/badge/live-Cloudflare%20Pages-3E4A80?style=flat-square)](https://onelittlelamb.pages.dev/)
 ![HTML, CSS, JavaScript](https://img.shields.io/badge/HTML%20%C2%B7%20CSS%20%C2%B7%20JS-no%20framework-6E6A9E?style=flat-square)
 ![Dependencies: none](https://img.shields.io/badge/dependencies-none-8A7BAE?style=flat-square)
 ![Size under 200 KB](https://img.shields.io/badge/size-%3C200%20KB-D29590?style=flat-square)
@@ -39,7 +39,7 @@ It's built to be shared as a link (it opens fast from WhatsApp) and read in a di
 - **Calm motion.** Gentle breathing, swaying and twinkling, all switched off when the device asks for reduced motion.
 - **Keeps the screen on** while reading (Screen Wake Lock API), then lets the phone sleep once the book has finished.
 - **Installable and offline.** Add it to the home screen with its own icon. After the first visit it opens without a connection.
-- **Linkable pages.** Every page has its own address, e.g. [`#page-3`](https://vincelepcha.github.io/one-little-lamb/#page-3).
+- **Linkable pages.** Every page has its own address, e.g. [`#page-3`](https://onelittlelamb.pages.dev/#page-3).
 - **Accessible.** Real labelled buttons, alt text for every picture, high-contrast text and 44 px touch targets.
 - **Private.** No analytics, cookies, ads, trackers or third-party requests. Fonts are self-hosted.
 
@@ -55,6 +55,7 @@ one-little-lamb/
 ├── script.js             Page turning, counting reveals, wake lock, offline setup
 ├── sw.js                 Service worker for offline reading
 ├── manifest.webmanifest  Home-screen install
+├── _headers              Cloudflare Pages response headers
 ├── fonts/                Fraunces and Nunito, subset to the characters used
 ├── icons/                App icons
 ├── og-cover.jpg          Link-preview image
@@ -79,12 +80,12 @@ Then open <http://localhost:8000>. Press <kbd>Ctrl</kbd>+<kbd>C</kbd> to stop th
 
 ## Publishing changes
 
-The site is deployed by GitHub Pages from the root of `main`.
+The site is hosted on Cloudflare Pages at [onelittlelamb.pages.dev](https://onelittlelamb.pages.dev/), deployed from the root of `main` with no build command. Response headers are set in [`_headers`](_headers). The old GitHub Pages address forwards there.
 
-1. Commit and push to `main`. Pages republishes within a few minutes.
-2. Bump the cache name in [`sw.js`](sw.js) (`one-little-lamb-v8` → `v9`, and so on). Phones that saved the book then switch to the new version the next time they open it online.
+1. Commit and push to `main`. Cloudflare republishes within a minute or two.
+2. Bump the cache name in [`sw.js`](sw.js) (`one-little-lamb-v9` → `v10`, and so on). Phones that saved the book then switch to the new version the next time they open it online.
 
-Link previews are cached by WhatsApp and other apps. To see an updated preview straight away, share the link with a query string, e.g. `…/one-little-lamb/?v=2`.
+Link previews are cached by WhatsApp and other apps. To see an updated preview straight away, share the link with a query string, e.g. `onelittlelamb.pages.dev/?v=2`.
 
 ## Credits
 
